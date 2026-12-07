@@ -195,18 +195,15 @@ body { color: var(--ink); }
 .prods { display: grid; gap: 7mm; }
 .prod {
   display: grid;
-  grid-template-columns: 10mm 62mm 1fr auto;
+  grid-template-columns: 10mm 55mm 1fr auto;
   align-items: center; gap: 7mm;
   border: 0.3mm solid var(--line); padding: 7mm 8mm;
   background: #fbfaf7;
 }
 .prod-n { font-size: 3.4mm; color: rgba(11, 11, 12, 0.4); align-self: start; }
-.prod-shoe { color: var(--ink); width: 62mm; }
-.prod h3 { font-size: 7.4mm; letter-spacing: -0.035em; text-transform: uppercase; margin-bottom: 2mm; }
-.prod .sub { font-size: 3.2mm; color: rgba(11, 11, 12, 0.55); }
-.prod-meta { text-align: right; }
-.prod-meta strong { display: block; font-size: 6.4mm; letter-spacing: -0.03em; margin-bottom: 2mm; }
-.prod-meta .sizes { font-size: 3.1mm; color: rgba(11, 11, 12, 0.5); }
+.prod-shoe { color: var(--ink); width: 55mm; }
+.prod h3 { font-size: 6.6mm; letter-spacing: -0.035em; text-transform: uppercase; }
+.prod .sizes { font-size: 3.1mm; color: rgba(11, 11, 12, 0.5); text-align: right; white-space: nowrap; }
 
 /* sizing / care */
 .sizing h2 {
@@ -373,6 +370,8 @@ table.size tr:nth-child(even) td { background: rgba(11, 11, 12, 0.035); }
 }
 
 @media (max-width: 860px) {
+  .kit-bar { gap: 10px; padding: 10px 12px; font-size: 10px; letter-spacing: 0.1em; }
+  .kit-bar button { padding: 8px 10px; }
   .stack { --s: 0.42; }
   .stack.social { --s: 0.3; }
   .cards { grid-template-columns: 1fr; }
