@@ -1,0 +1,188 @@
+/* DAYAR KATONI — advertising catalog
+   Black / white street-luxe catalog. A4 = 210 × 297 mm. */
+
+:root {
+  --blk: #0a0a0b;
+  --ink: #141415;
+  --white: #f4f2ee;
+  --ash: #9a9a96;
+  --hair: rgba(244, 242, 238, 0.16);
+  --hair-d: rgba(10, 10, 11, 0.14);
+  --red: #b8372c;
+  --green: #143a26;
+  --blue: #22509b;
+  --orange: #d9642a;
+  --sand: #c9b79a;
+  --fa: "Noto Naskh Arabic", "Vazirmatn", "IRANSans", Tahoma, "Segoe UI", system-ui, sans-serif;
+}
+
+/* ---------- page shell ---------- */
+
+.pg {
+  padding: 0;
+  direction: rtl;
+  background: var(--blk);
+  color: var(--white);
+}
+
+/* Latin display type keeps its own order and hugs the right edge */
+.coll-head h2,
+.cover-slogan h1,
+.end-brand .lat,
+.folio span,
+.end-info .v { direction: ltr; unicode-bidi: isolate; text-align: right; }
+.folio span:last-child { text-align: left; }
+.end-brand .lat { text-align: center; }
+.pg.light { background: var(--white); color: var(--blk); }
+
+.pg .glow {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(78% 52% at 50% 56%, rgba(255, 255, 255, 0.13), transparent 68%),
+    radial-gradient(120% 90% at 50% 0%, rgba(255, 255, 255, 0.05), transparent 60%);
+}
+.pg.light .glow { display: none; }
+
+.pg .vign {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(115% 95% at 50% 42%, transparent 42%, rgba(0, 0, 0, 0.62) 100%);
+}
+.pg.light .vign { display: none; }
+
+.hair { position: absolute; inset: 9mm; border: 0.25mm solid var(--hair); pointer-events: none; }
+.pg.light .hair { border-color: var(--hair-d); }
+
+.mast {
+  position: absolute; top: 13mm; left: 15mm; right: 15mm;
+  display: flex; align-items: baseline; justify-content: space-between;
+  font-size: 2.8mm; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--ash);
+}
+.mast .brand {
+  font-size: 3.6mm; font-weight: 800; letter-spacing: 0.16em;
+  color: var(--white); text-transform: uppercase;
+}
+.pg.light .mast .brand { color: var(--blk); }
+
+.folio {
+  position: absolute; left: 15mm; right: 15mm; bottom: 11mm;
+  display: flex; align-items: baseline; justify-content: space-between;
+  font-size: 2.7mm; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--ash);
+}
+
+.fa { font-family: var(--fa); direction: rtl; text-align: right; line-height: 1.9; letter-spacing: normal; }
+.fa-l { font-family: var(--fa); direction: rtl; text-align: left; line-height: 1.9; letter-spacing: normal; }
+
+/* ---------- sneaker illustration ---------- */
+.sneaker { display: block; width: 100%; height: auto; }
+
+/* ---------- cover ---------- */
+
+.cover-shoe { position: absolute; left: 5mm; right: 5mm; top: 68mm; }
+.cover-shoe .sneaker { filter: drop-shadow(0 8mm 10mm rgba(0, 0, 0, 0.85)); }
+
+.cover-slogan { position: absolute; left: 15mm; right: 15mm; bottom: 30mm; }
+.cover-slogan h1 {
+  font-size: 16.5mm; line-height: 0.9; letter-spacing: -0.035em;
+  font-weight: 800; text-transform: uppercase;
+}
+.cover-sub {
+  position: absolute; left: 15mm; right: 15mm; bottom: 19mm;
+  display: flex; align-items: baseline; justify-content: space-between;
+  font-size: 3mm; color: var(--ash); letter-spacing: 0.1em;
+}
+.cover-sub .fa { font-size: 3.4mm; letter-spacing: 0; }
+
+/* ---------- about ---------- */
+
+.about-head { position: absolute; top: 34mm; left: 15mm; right: 15mm; }
+.about-head .kick {
+  font-size: 2.9mm; letter-spacing: 0.24em; text-transform: uppercase;
+  color: var(--ash); margin-bottom: 7mm;
+}
+.about-head h2 {
+  font-size: 15mm; line-height: 1.42; font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.about-body {
+  position: absolute; top: 108mm; left: 15mm; right: 15mm;
+  font-size: 4.1mm; color: #33333a; max-width: 168mm;
+}
+.about-cols {
+  position: absolute; left: 15mm; right: 15mm; bottom: 26mm;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 7mm;
+}
+.about-cols .c { border-top: 0.4mm solid var(--blk); padding-top: 4mm; }
+.about-cols .c h4 { font-size: 4mm; font-weight: 800; margin-bottom: 2mm; }
+.about-cols .c p { font-size: 3.3mm; line-height: 1.75; color: #4a4a52; }
+
+/* ---------- collection pages ---------- */
+
+.coll-head { position: absolute; top: 22mm; left: 15mm; right: 15mm; }
+.coll-head .idx {
+  font-size: 2.8mm; letter-spacing: 0.26em; text-transform: uppercase;
+  color: var(--ash); margin-bottom: 5mm;
+}
+.coll-head h2 {
+  font-size: 12.5mm; line-height: 0.98; letter-spacing: -0.035em;
+  font-weight: 800; text-transform: uppercase;
+}
+.coll-head .fa { font-size: 3.6mm; color: var(--ash); margin-top: 4mm; }
+
+.coll-body { position: absolute; left: 15mm; right: 15mm; top: 66mm; bottom: 20mm; }
+
+.pnl {
+  position: relative; overflow: hidden;
+  border: 0.25mm solid var(--hair);
+  display: flex; flex-direction: column;
+  background: rgba(255, 255, 255, 0.015);
+}
+.pnl .stage {
+  position: relative; flex: 1;
+  display: flex; align-items: center; justify-content: center;
+  padding: 4mm;
+  background: radial-gradient(72% 62% at 50% 54%, var(--tint, rgba(255, 255, 255, 0.1)), transparent 72%);
+}
+.pnl .stage .sneaker { width: 86%; filter: drop-shadow(0 4mm 6mm rgba(0, 0, 0, 0.7)); }
+.pnl .name {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 4mm; padding: 4.6mm 6mm;
+  border-top: 0.25mm solid var(--hair);
+  font-size: 4.6mm; font-weight: 800; letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.pnl .name .dot {
+  width: 2.2mm; height: 2.2mm; border-radius: 50%;
+  background: var(--swatch, var(--white)); flex: none;
+}
+
+.coll-2 { display: grid; grid-template-rows: 1fr 1fr; gap: 6mm; height: 100%; }
+.coll-3 { display: grid; grid-template-rows: 1.3fr 1fr; gap: 6mm; height: 100%; }
+.coll-3 .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; min-height: 0; }
+.coll-4 { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 6mm; height: 100%; }
+
+/* ---------- back cover ---------- */
+
+.end-brand { position: absolute; top: 44mm; left: 15mm; right: 15mm; text-align: center; }
+.end-brand .fa { font-size: 17mm; font-weight: 800; line-height: 1.35; text-align: center; }
+.end-brand .lat {
+  font-size: 6.4mm; font-weight: 800; letter-spacing: 0.34em;
+  text-transform: uppercase; margin-top: 4mm;
+}
+.end-brand .slogan {
+  font-size: 3mm; letter-spacing: 0.32em; text-transform: uppercase;
+  color: var(--ash); margin-top: 7mm;
+}
+
+.end-info {
+  position: absolute; left: 15mm; right: 15mm; bottom: 24mm;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8mm 10mm;
+}
+.end-info .k {
+  font-size: 2.7mm; letter-spacing: 0.24em; text-transform: uppercase;
+  color: var(--ash); margin-bottom: 2.5mm;
+}
+.end-info .v { font-size: 4mm; letter-spacing: 0.01em; }
+.end-info .wide { grid-column: 1 / -1; border-top: 0.25mm solid var(--hair); padding-top: 6mm; }
+.end-info .wide .fa { font-size: 3.7mm; line-height: 1.9; }
