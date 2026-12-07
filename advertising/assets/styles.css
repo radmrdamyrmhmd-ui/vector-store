@@ -1,0 +1,398 @@
+/* VECTOR — advertising kit
+   Print-exact sizes: A4 pages are 210 x 297 mm, artboards are px at 1:1.
+   On screen everything is scaled by --s; in print the scale is reset. */
+
+:root {
+  --ink: #0b0b0c;
+  --ink-soft: #2a2a2e;
+  --paper: #f5f3ee;
+  --paper-2: #ebe7de;
+  --accent: #d8ff3e;
+  --line: rgba(11, 11, 12, 0.14);
+  --sans: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: #141517;
+  font-family: var(--sans);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+body { color: var(--ink); }
+
+/* ---------- kit chrome (screen only) ---------- */
+
+.kit-bar {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; align-items: center; gap: 18px;
+  padding: 12px 20px;
+  background: #0b0b0c; color: var(--paper);
+  border-bottom: 1px solid #26262a;
+  font: 600 11px/1 var(--mono);
+  letter-spacing: 0.16em; text-transform: uppercase;
+}
+.kit-bar a { color: inherit; text-decoration: none; opacity: 0.55; }
+.kit-bar a:hover, .kit-bar a[aria-current="page"] { opacity: 1; }
+.kit-bar a[aria-current="page"] { color: var(--accent); }
+.kit-bar .spacer { flex: 1; }
+.kit-bar button {
+  font: inherit; letter-spacing: 0.16em; text-transform: uppercase;
+  background: var(--accent); color: var(--ink);
+  border: 0; padding: 9px 14px; cursor: pointer;
+}
+.kit-bar button:hover { background: #e9ff7a; }
+
+/* ---------- page stacking ---------- */
+
+.stack {
+  --s: 0.78;
+  display: flex; flex-direction: column; align-items: center;
+  gap: 26px; padding: 26px 16px 60px;
+}
+.stack.social { --s: 0.5; }
+
+.sheet {
+  width: calc(210mm * var(--s));
+  height: calc(297mm * var(--s));
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  background: var(--paper);
+}
+
+.page {
+  width: 210mm; height: 297mm;
+  position: relative; overflow: hidden;
+  transform: scale(var(--s));
+  transform-origin: top left;
+  background: var(--paper); color: var(--ink);
+  padding: 16mm;
+}
+
+.page.dark { background: var(--ink); color: var(--paper); }
+
+.mono {
+  font-family: var(--mono); text-transform: uppercase;
+  letter-spacing: 0.18em; font-weight: 600;
+}
+
+/* ---------- the shoe silhouette ---------- */
+.shoe { display: block; width: 100%; height: auto; }
+
+/* ---------- POSTER (A4) ---------- */
+
+.poster { padding: 0; }
+
+.poster .frame {
+  position: absolute; inset: 9mm;
+  border: 0.3mm solid rgba(245, 243, 238, 0.16);
+}
+
+.poster-top {
+  position: absolute; top: 14mm; left: 15mm; right: 15mm;
+  display: flex; align-items: baseline; justify-content: space-between;
+  font-size: 4mm; color: rgba(245, 243, 238, 0.7);
+}
+.poster-top .mark {
+  font-weight: 800; font-size: 5.4mm; letter-spacing: -0.01em;
+  color: var(--paper);
+}
+
+.poster-title {
+  position: absolute; top: 33mm; left: 12mm;
+  font-size: 66mm; line-height: 0.78;
+  font-weight: 800; letter-spacing: -0.055em; text-transform: uppercase;
+}
+.poster-title span { display: block; }
+.poster-title .hollow {
+  color: transparent;
+  -webkit-text-stroke: 0.7mm var(--accent);
+}
+
+.poster-shoe {
+  position: absolute; left: 4mm; right: 4mm; bottom: 40mm;
+  color: var(--accent);
+}
+
+.poster-sticker {
+  position: absolute; top: 50mm; right: 12mm;
+  transform: rotate(6deg);
+  background: var(--accent); color: var(--ink);
+  padding: 3mm 5mm; font-size: 4.4mm;
+}
+
+.poster-vertical {
+  position: absolute; right: 4mm; bottom: 70mm;
+  transform: rotate(-90deg); transform-origin: right bottom;
+  font-size: 3.2mm; color: rgba(245, 243, 238, 0.45);
+}
+
+.poster-bar {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  height: 24mm; background: var(--accent); color: var(--ink);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 15mm; font-size: 4.2mm;
+}
+.poster-bar .big { font-weight: 800; letter-spacing: -0.01em; font-size: 5.6mm; }
+
+/* ---------- CATALOG ---------- */
+
+.page-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  font-size: 3.2mm; color: rgba(11, 11, 12, 0.55);
+  border-bottom: 0.3mm solid var(--line); padding-bottom: 4mm;
+  margin-bottom: 12mm;
+}
+.page.dark .page-head { color: rgba(245, 243, 238, 0.6); border-color: rgba(245, 243, 238, 0.2); }
+
+.page-foot {
+  position: absolute; left: 16mm; right: 16mm; bottom: 10mm;
+  display: flex; justify-content: space-between;
+  font-size: 3mm; color: rgba(11, 11, 12, 0.45);
+}
+.page.dark .page-foot { color: rgba(245, 243, 238, 0.5); }
+
+/* cover reuses the poster layout at page scale */
+.cover-title {
+  position: absolute; top: 46mm; left: 14mm;
+  font-size: 58mm; line-height: 0.8;
+  font-weight: 800; letter-spacing: -0.055em; text-transform: uppercase;
+}
+.cover-title span { display: block; }
+.cover-title .hollow { color: transparent; -webkit-text-stroke: 0.65mm var(--accent); }
+.cover-shoe { position: absolute; left: 6mm; right: 6mm; bottom: 46mm; color: var(--accent); }
+
+/* manifesto */
+.manifesto h2 {
+  font-size: 22mm; line-height: 0.94; letter-spacing: -0.045em;
+  font-weight: 800; text-transform: uppercase; margin-bottom: 12mm;
+}
+.manifesto h2 em { font-style: normal; color: transparent; -webkit-text-stroke: 0.4mm var(--ink); }
+.manifesto .lede {
+  font-size: 5mm; line-height: 1.5; max-width: 140mm;
+  margin-bottom: 16mm; color: var(--ink-soft);
+}
+.cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8mm; }
+.cols .col { border-top: 0.4mm solid var(--ink); padding-top: 4mm; }
+.cols h4 { font-size: 3.6mm; margin-bottom: 3mm; }
+.cols p { font-size: 3.6mm; line-height: 1.5; color: var(--ink-soft); }
+
+.drop-box {
+  margin-top: 18mm; background: var(--ink); color: var(--paper);
+  padding: 10mm 12mm; display: flex; align-items: center;
+  justify-content: space-between; gap: 10mm;
+}
+.drop-box .k { font-size: 3.2mm; color: rgba(245, 243, 238, 0.6); margin-bottom: 3mm; }
+.drop-box .v { font-size: 7mm; font-weight: 800; letter-spacing: -0.02em; text-transform: uppercase; }
+.drop-box .badge {
+  background: var(--accent); color: var(--ink);
+  padding: 4mm 6mm; font-size: 3.6mm; white-space: nowrap;
+}
+
+/* products */
+.prods { display: grid; gap: 7mm; }
+.prod {
+  display: grid;
+  grid-template-columns: 10mm 62mm 1fr auto;
+  align-items: center; gap: 7mm;
+  border: 0.3mm solid var(--line); padding: 7mm 8mm;
+  background: #fbfaf7;
+}
+.prod-n { font-size: 3.4mm; color: rgba(11, 11, 12, 0.4); align-self: start; }
+.prod-shoe { color: var(--ink); width: 62mm; }
+.prod h3 { font-size: 7.4mm; letter-spacing: -0.035em; text-transform: uppercase; margin-bottom: 2mm; }
+.prod .sub { font-size: 3.2mm; color: rgba(11, 11, 12, 0.55); }
+.prod-meta { text-align: right; }
+.prod-meta strong { display: block; font-size: 6.4mm; letter-spacing: -0.03em; margin-bottom: 2mm; }
+.prod-meta .sizes { font-size: 3.1mm; color: rgba(11, 11, 12, 0.5); }
+
+/* sizing / care */
+.sizing h2 {
+  font-size: 16mm; line-height: 0.95; letter-spacing: -0.045em;
+  font-weight: 800; text-transform: uppercase; margin-bottom: 10mm;
+}
+table.size { width: 100%; border-collapse: collapse; margin-bottom: 16mm; }
+table.size th, table.size td {
+  font-family: var(--mono); font-size: 3.4mm; font-weight: 600;
+  letter-spacing: 0.08em; padding: 4mm 3mm; text-align: center;
+  border-bottom: 0.25mm solid var(--line);
+}
+table.size th { background: var(--ink); color: var(--paper); }
+table.size th:first-child, table.size td:first-child { text-align: left; }
+table.size tr:nth-child(even) td { background: rgba(11, 11, 12, 0.035); }
+
+.care { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8mm; }
+.care div { border-left: 0.6mm solid var(--accent); padding-left: 5mm; }
+.care h4 { font-size: 3.6mm; margin-bottom: 2.5mm; }
+.care p { font-size: 3.6mm; line-height: 1.5; color: var(--ink-soft); }
+
+/* back cover */
+.back-title {
+  position: absolute; top: 40mm; left: 16mm;
+  font-size: 40mm; line-height: 0.85; font-weight: 800;
+  letter-spacing: -0.055em; text-transform: uppercase;
+}
+.back-info {
+  position: absolute; left: 16mm; right: 16mm; bottom: 34mm;
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 8mm 12mm;
+}
+.back-info .k { font-size: 2.9mm; color: rgba(245, 243, 238, 0.45); margin-bottom: 1.5mm; }
+.back-info .v { font-size: 4.2mm; }
+.back-bar {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 18mm;
+  background: var(--accent); color: var(--ink);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 16mm; font-size: 3.6mm;
+}
+
+/* ---------- SOCIAL ARTBOARDS ---------- */
+
+.abwrap {
+  width: calc(var(--w) * var(--s));
+  height: calc(var(--h) * var(--s));
+  position: relative; overflow: hidden;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  background: var(--ink);
+}
+.ab {
+  position: absolute; top: 0; left: 0;
+  width: var(--w); height: var(--h);
+  transform: scale(var(--s)); transform-origin: top left;
+  overflow: hidden; position: relative;
+}
+.ab .label {
+  position: absolute; top: 0; left: 0; z-index: 5;
+  background: rgba(255, 255, 255, 0.9); color: #111;
+  font: 600 18px/1 var(--mono); letter-spacing: 0.14em;
+  padding: 10px 14px; text-transform: uppercase;
+}
+
+/* square post */
+.ab-post { background: var(--ink); color: var(--paper); }
+.ab-post .top {
+  position: absolute; top: 56px; left: 64px; right: 64px;
+  display: flex; justify-content: space-between;
+  font: 600 24px/1 var(--mono); letter-spacing: 0.18em; color: rgba(245, 243, 238, 0.65);
+}
+.ab-post h2 {
+  position: absolute; top: 118px; left: 60px;
+  font-size: 190px; line-height: 0.8; font-weight: 800;
+  letter-spacing: -0.055em; text-transform: uppercase;
+}
+.ab-post h2 .hollow { display: block; color: transparent; -webkit-text-stroke: 5px var(--accent); }
+.ab-post .shoe { position: absolute; left: 20px; right: 20px; bottom: 150px; color: var(--accent); }
+.ab-post .sticker {
+  position: absolute; right: 64px; top: 268px; transform: rotate(-7deg);
+  background: var(--accent); color: var(--ink);
+  font: 700 30px/1 var(--mono); letter-spacing: 0.14em; padding: 16px 22px;
+}
+.ab-post .foot {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 92px;
+  background: var(--accent); color: var(--ink);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 64px; font: 700 26px/1 var(--mono); letter-spacing: 0.16em;
+}
+
+/* portrait 4:5 */
+.ab-portrait { background: var(--accent); color: var(--ink); }
+.ab-portrait .top {
+  position: absolute; top: 56px; left: 60px; right: 60px;
+  display: flex; justify-content: space-between;
+  font: 700 24px/1 var(--mono); letter-spacing: 0.18em;
+}
+.ab-portrait h2 {
+  position: absolute; top: 150px; left: 56px;
+  font-size: 196px; line-height: 0.8; font-weight: 800;
+  letter-spacing: -0.055em; text-transform: uppercase;
+}
+.ab-portrait .shoe { position: absolute; left: -30px; right: -30px; bottom: 40px; color: var(--ink); }
+.ab-portrait .rule {
+  position: absolute; left: 60px; right: 60px; top: 600px;
+  height: 6px; background: var(--ink);
+}
+
+/* story 9:16 */
+.ab-story { background: var(--ink); color: var(--paper); }
+.ab-story .top {
+  position: absolute; top: 90px; left: 72px; right: 72px;
+  display: flex; justify-content: space-between;
+  font: 600 30px/1 var(--mono); letter-spacing: 0.18em; color: rgba(245, 243, 238, 0.6);
+}
+.ab-story h2 {
+  position: absolute; top: 190px; left: 68px;
+  font-size: 232px; line-height: 0.78; font-weight: 800;
+  letter-spacing: -0.055em; text-transform: uppercase;
+}
+.ab-story h2 .hollow { display: block; color: transparent; -webkit-text-stroke: 6px var(--accent); }
+.ab-story .shoe { position: absolute; left: 10px; right: 10px; top: 760px; color: var(--accent); }
+.ab-story .note {
+  position: absolute; left: 72px; right: 72px; top: 1410px;
+  font-size: 40px; line-height: 1.3; color: rgba(245, 243, 238, 0.8);
+  font-family: var(--sans);
+}
+.ab-story .foot {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 150px;
+  background: var(--accent); color: var(--ink);
+  display: flex; align-items: center; justify-content: center; gap: 24px;
+  font: 800 42px/1 var(--mono); letter-spacing: 0.12em;
+}
+
+/* ---------- kit index ---------- */
+
+.hub { max-width: 1080px; margin: 0 auto; padding: 56px 24px 80px; color: var(--paper); }
+.hub h1 {
+  font-size: 56px; line-height: 0.95; letter-spacing: -0.045em;
+  font-weight: 800; text-transform: uppercase; margin-bottom: 10px;
+}
+.hub .lead { font-size: 15px; line-height: 1.6; color: rgba(245, 243, 238, 0.6); max-width: 620px; margin-bottom: 44px; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.card {
+  display: block; text-decoration: none; color: inherit;
+  background: #1b1c1f; border: 1px solid #2c2d31;
+  transition: border-color 0.15s, transform 0.15s;
+}
+.card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.card .thumb { aspect-ratio: 4 / 3; position: relative; overflow: hidden; background: var(--ink); }
+.card .thumb.lime { background: var(--accent); }
+.card .thumb .word {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 40px; letter-spacing: -0.05em; text-transform: uppercase; color: var(--paper);
+}
+.card .thumb.lime .word { color: var(--ink); }
+.card .thumb svg { position: absolute; left: 6%; right: 6%; bottom: 8%; color: var(--accent); }
+.card .thumb.lime svg { color: var(--ink); }
+.card .body { padding: 18px 20px 22px; }
+.card h3 { font-size: 15px; letter-spacing: 0.02em; text-transform: uppercase; margin-bottom: 6px; }
+.card p { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(245, 243, 238, 0.45); }
+
+.hint {
+  margin-top: 40px; padding: 18px 20px; border-left: 3px solid var(--accent);
+  background: #1b1c1f; font-size: 13px; line-height: 1.65; color: rgba(245, 243, 238, 0.7);
+}
+
+@media (max-width: 860px) {
+  .stack { --s: 0.42; }
+  .stack.social { --s: 0.3; }
+  .cards { grid-template-columns: 1fr; }
+  .hub h1 { font-size: 38px; }
+}
+
+/* ---------- print ---------- */
+
+@media print {
+  @page { size: A4; margin: 0; }
+
+  html, body { background: #fff; }
+  .kit-bar, .hub { display: none !important; }
+
+  .stack { display: block; padding: 0; gap: 0; }
+  .sheet {
+    width: 210mm; height: 297mm;
+    box-shadow: none; break-after: page; page-break-after: always;
+  }
+  .page { transform: none !important; }
+
+  .abwrap { display: none; }
+}
